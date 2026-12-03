@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Discover delicious recipes, plan your weekly meals,
+      create shopping lists and track your daily nutrition
+      with Healthy Meal Planner."
+    />
+
+    <meta name="theme-color" content="#245b42" />
+
+    <title>Healthy Meal Planner | Discover, Plan & Eat Better</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+
+    <script type="module" src="/js/main.js"></script>
+  </head>
+
+  <body>
+    <!-- Shared Header -->
+    <div id="site-header"></div>
+
+    <main id="main-content">
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container hero-container">
+
+          <div class="hero-content">
+            <span class="hero-label">
+              YOUR HEALTHY EATING JOURNEY
+            </span>
+
+            <h1>
+              Good food.
+              <span>Better living.</span>
+            </h1>
+
+            <p>
+              Discover delicious recipes, organize your weekly
+              meals and make informed nutritional choices
+              — all in one place.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#discover-recipes" class="btn btn-primary">
+                Explore Recipes
+              </a>
+
+              <a href="/planner/" class="btn btn-outline">
+                Plan Your Meals
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+  <img
+    src="/images/images-plate1.jpg"
+    alt="Healthy and nutritious meal"
+    class="hero-image"
+    fetchpriority="high"
+  />
+
+  <p>Healthy choices. Every day.</p>
+</div>
+
+          <!-- <div class="hero-visual">
+            <div class="hero-illustration" aria-hidden="true">
+              🥗
+            </div> -->
+
+            <p>Healthy choices. Every day.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Recipe Discovery -->
+      <section
+        class="section recipe-discovery"
+        id="discover-recipes"
+      >
+        <div class="container">
+
+          <div class="section-heading">
+            <h2>Discover Recipes</h2>
+
+            <p>
+              Find inspiration for your next delicious meal.
+            </p>
+          </div>
+
+          <!-- Recipe Search -->
+          <form id="recipe-search-form" class="recipe-search-form">
+
+            <label for="recipe-search" class="visually-hidden">
+              Search recipes
+            </label>
+
+            <input
+              type="search"
+              id="recipe-search"
+              name="search"
+              placeholder="Search by recipe name or keyword..."
+              required
+            />
+
+            <button type="submit" class="btn btn-primary">
+              Search
+            </button>
+
+          </form>
+
+          <!-- Recipe Categories -->
+          <div class="category-section">
+
+            <h3>Explore Categories</h3>
+
+            <div
+              class="category-list"
+              id="category-list"
+              aria-label="Recipe categories"
+            >
+              <button
+                type="button"
+                class="category-btn active"
+                data-category="all"
+                aria-pressed="true"
+              >
+                All Recipes
+              </button>
+
+              <button
+                type="button"
+                class="category-btn"
+                data-category="Chicken"
+                aria-pressed="false"
+              >
+                🍗 Chicken
+              </button>
+
+              <button
+                type="button"
+                class="category-btn"
+                data-category="Seafood"
+                aria-pressed="false"
+              >
+                🐟 Seafood
+              </button>
+
+              <button
+                type="button"
+                class="category-btn"
+                data-category="Vegetarian"
+                aria-pressed="false"
+              >
+                🥗 Vegetarian
+              </button>
+
+              <button
+                type="button"
+                class="category-btn"
+                data-category="Dessert"
+                aria-pressed="false"
+              >
+                🍰 Desserts
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Dynamic Recipe Results -->
+          <div class="recipe-results">
+
+            <div class="results-heading">
+              <h2 id="results-title">Featured Recipes</h2>
+
+              <p id="recipe-count" aria-live="polite"></p>
+            </div>
+
+            <div
+              id="recipe-status"
+              class="recipe-status"
+              role="status"
+            >
+              Recipes will appear here once the recipe service
+              is connected.
+            </div>
+
+            <div id="recipe-grid" class="recipe-grid"></div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Application Features -->
+      <section class="section features-section">
+        <div class="container">
+
+          <div class="section-heading">
+            <h2>Everything You Need to Eat Better</h2>
+
+            <p>
+              Simple tools to make healthy meal planning easier.
+            </p>
+          </div>
+
+          <div class="features-grid">
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">📅</span>
+              <h3>Weekly Meal Planner</h3>
+              <p>
+                Organize your breakfast, lunch and dinner
+                throughout the week.
+              </p>
+              <a href="/planner/" class="btn btn-secondary">
+                Plan Meals
+              </a>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">❤️</span>
+              <h3>Favourite Recipes</h3>
+              <p>
+                Save your favourite meals and easily find
+                them whenever you need them.
+              </p>
+              <a href="/favourites/" class="btn btn-secondary">
+                View Favourites
+              </a>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">🛒</span>
+              <h3>Shopping List</h3>
+              <p>
+                Organize your ingredients and simplify
+                your grocery shopping.
+              </p>
+              <a href="/shopping/" class="btn btn-secondary">
+                View Shopping List
+              </a>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">📊</span>
+              <h3>Nutrition Tracker</h3>
+              <p>
+                Explore nutritional information and monitor
+                your estimated daily nutrient intake.
+              </p>
+              <a href="/nutrition/" class="btn btn-secondary">
+                Track Nutrition
+              </a>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <div id="site-footer"></div>
+
+  </body>
+</html>

@@ -1,0 +1,211 @@
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+/* Tablet and mobile navigation */
+
+@media (max-width: 900px) {
+  .header-container {
+    min-height: 72px;
+    gap: var(--space-md);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .main-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    padding: var(--space-md);
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .main-navigation.is-open {
+    display: block;
+    animation: menu-slide-in 200ms ease;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xs);
+  }
+
+  .nav-link {
+    display: flex;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background-color: var(--color-accent);
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+  .container {
+    width: 92%;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand-text strong {
+    font-size: 1rem;
+  }
+
+  .brand-text small {
+    font-size: 0.65rem;
+  }
+
+  .section {
+    padding-block: var(--space-xl);
+  }
+}
+
+/* Mobile navigation animation */
+
+@keyframes menu-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE FOOTER
+======================================== */
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+
+  .site-footer {
+    padding-top: var(--space-xl);
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE HOMEPAGE
+======================================== */
+
+@media (max-width: 1100px) {
+  .recipe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-block: var(--space-2xl);
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-content p {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-visual {
+    min-height: 240px;
+  }
+
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .recipe-search-form {
+    flex-direction: column;
+  }
+
+  .category-btn {
+    font-size: var(--font-size-sm);
+    padding-inline: 1rem;
+  }
+
+  .recipe-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
