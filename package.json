@@ -1,0 +1,35 @@
+{
+  "name": "healthy-meal-planner",
+  "version": "1.0.0",
+  "description": "A responsive meal planning and nutrition application built with vanilla JavaScript, HTML, CSS, TheMealDB and USDA FoodData Central APIs.",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imaosazee4github/healthy-meal-planner.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/imaosazee4github/healthy-meal-planner/issues"
+  },
+  "homepage": "https://github.com/imaosazee4github/healthy-meal-planner#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.1"
+  },
+  "private": true
+}
