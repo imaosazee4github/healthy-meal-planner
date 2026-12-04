@@ -1,9 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Save and manage your favourite meals." />
+
+    <meta
+      name="description"
+      content="Discover, view and manage your saved favourite recipes."
+    />
+
     <meta name="theme-color" content="#245b42" />
 
     <title>Favourite Recipes | Healthy Meal Planner</title>
@@ -13,30 +18,76 @@
     <link rel="stylesheet" href="/css/responsive.css" />
 
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/favourites.js"></script>
   </head>
 
   <body>
     <div id="site-header"></div>
 
     <main id="main-content">
-      <section class="section">
+      <section class="section favourites-section">
         <div class="container">
+          <!-- Page heading -->
           <div class="section-heading">
+            <span class="favourites-eyebrow">
+              YOUR PERSONAL RECIPE COLLECTION
+            </span>
+
             <h1>Favourite Recipes</h1>
-            <p>Save and manage your favourite meals.</p>
+
+            <p>
+              Keep your favourite meals in one place and easily find them
+              whenever you need inspiration.
+            </p>
           </div>
 
-          <div class="development-card">
-            <span class="development-icon" aria-hidden="true">🚧</span>
-            <h2>Coming Soon</h2>
+          <!-- Collection toolbar -->
+          <div class="favourites-toolbar">
+            <div class="favourites-summary">
+              <h2>My Collection</h2>
+
+              <p id="favourites-count" aria-live="polite">0 saved recipes</p>
+            </div>
+
+            <a href="/#discover-recipes" class="btn btn-primary">
+              + Discover Recipes
+            </a>
+          </div>
+
+          <!-- Feedback messages -->
+          <p
+            id="favourites-status"
+            class="recipe-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <!-- Saved recipe cards -->
+          <div id="favourites-grid" class="recipe-grid favourites-grid"></div>
+
+          <!-- Empty collection -->
+          <div id="favourites-empty" class="favourites-empty" hidden>
+            <div class="favourites-empty-icon" aria-hidden="true">♡</div>
+
+            <h2>No favourite recipes yet</h2>
+
             <p>
-              This feature is currently under development.
-              Check back for upcoming updates.
+              Discover delicious meals and save the recipes you love. Your
+              personal collection will appear here.
             </p>
 
-            <a href="/" class="btn btn-primary">
-              Back to Home
+            <a href="/#discover-recipes" class="btn btn-primary">
+              Explore Recipes
             </a>
+          </div>
+
+          <!-- Storage information -->
+          <div class="favourites-storage-note">
+            <p>
+              Your favourite recipes are saved on this browser and will remain
+              available when you return, unless your browser storage is cleared.
+            </p>
           </div>
         </div>
       </section>
