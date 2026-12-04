@@ -931,3 +931,166 @@
     transform: none;
   }
 }
+
+/* ========================================
+   FAVOURITE RECIPES PAGE
+======================================== */
+
+.favourites-section {
+  min-height: 70vh;
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.favourites-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #52705c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.favourites-section .section-heading {
+  margin-bottom: 32px;
+}
+
+.favourites-section .section-heading p {
+  max-width: 680px;
+  line-height: 1.8;
+}
+
+/* Collection toolbar */
+
+.favourites-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px;
+  margin-bottom: 32px;
+  background: #ffffff;
+  border: 1px solid #d5dfd7;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(36, 91, 66, 0.05);
+}
+
+.favourites-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.favourites-summary h2 {
+  margin: 0;
+  color: #245b42;
+  font-size: 1.5rem;
+}
+
+#favourites-count {
+  color: #627368;
+  font-size: 0.95rem;
+}
+
+/* Saved recipe collection */
+
+.favourites-grid {
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.favourites-grid .recipe-card {
+  height: 100%;
+}
+
+.favourite-remove-btn {
+  width: 100%;
+  white-space: normal;
+  font-size: 0.85rem;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.favourite-remove-btn:hover {
+  background-color: #fff1f2;
+  border-color: #b91c1c;
+  color: #b91c1c;
+}
+
+/* Saved recipe button state */
+
+#save-favourite-btn.is-saved {
+  background-color: #19432f;
+  border-color: #19432f;
+  color: #ffffff;
+}
+
+/* Empty collection */
+
+.favourites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 360px;
+  padding: 48px 24px;
+  background: #ffffff;
+  border: 1px dashed #b8ccbf;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.favourites-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #e3eee6;
+  color: #245b42;
+  font-size: 3rem;
+}
+
+.favourites-empty h2 {
+  color: #245b42;
+  font-size: 1.6rem;
+}
+
+.favourites-empty p {
+  max-width: 480px;
+  color: #627368;
+  line-height: 1.8;
+}
+
+/* Local Storage information */
+
+.favourites-storage-note {
+  margin-top: 32px;
+  padding: 18px 24px;
+  background: #e3eee6;
+  border-left: 4px solid #245b42;
+  border-radius: 8px;
+}
+
+.favourites-storage-note p {
+  margin: 0;
+  color: #52705c;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.favourites-empty[hidden],
+.favourites-grid[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .favourite-remove-btn {
+    transition: none;
+  }
+}

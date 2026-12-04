@@ -275,3 +275,71 @@
     width: 100%;
   }
 }
+
+/* ========================================
+   FAVOURITES RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+  .favourites-section {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .favourites-toolbar {
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .favourites-grid {
+    gap: 20px;
+  }
+
+  .favourites-empty {
+    min-height: 320px;
+    padding: 32px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .favourites-section {
+    padding-top: 24px;
+    padding-bottom: 40px;
+  }
+
+  .favourites-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .favourites-toolbar .btn {
+    width: 100%;
+  }
+
+  .favourites-summary h2 {
+    font-size: 1.3rem;
+  }
+
+  .favourites-grid {
+    gap: 16px;
+  }
+
+  .favourites-empty {
+    min-height: 300px;
+    padding: 24px 16px;
+  }
+
+  .favourites-empty h2 {
+    font-size: 1.3rem;
+  }
+
+  .favourites-empty .btn {
+    width: 100%;
+  }
+
+  .favourites-storage-note {
+    padding: 16px;
+  }
+}

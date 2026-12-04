@@ -1,7 +1,9 @@
+import StorageService from './services/StorageService.mjs';
 import MealService from './services/MealService.mjs';
 import { getParam } from './utils.mjs';
 
 const mealService = new MealService();
+const storageService = new StorageService();
 
 /**
  * Display loading and error messages.
@@ -176,10 +178,53 @@ function renderSource(meal) {
 }
 
 /**
+ * Initialize the favourite recipe button.
+ */
+function initializeFavouriteButton(meal) {
+  const button = document.querySelector('#save-favourite-btn');
+
+  if (!button) {
+    return;
+  }
+
+  function updateButton() {
+    const isSaved = storageService.isFavourite(meal.idMeal);
+
+    button.textContent = isSaved
+      ? '♥ Remove from Favourites'
+      : '♡ Save to Favourites';
+
+    button.setAttribute('aria-pressed', String(isSaved));
+    button.classList.toggle('is-saved', isSaved);
+  }
+
+  button.disabled = false;
+
+  updateButton();
+
+  button.onclick = () => {
+    const isSaved = storageService.isFavourite(meal.idMeal);
+
+    const success = isSaved
+      ? storageService.removeFavourite(meal.idMeal)
+      : storageService.addFavourite(meal);
+
+    if (!success) {
+      window.alert('Unable to update favourites. Please try again.');
+
+      return;
+    }
+
+    updateButton();
+  };
+}
+
+/**
  * Render the complete recipe.
  */
 function renderRecipe(meal) {
   renderRecipeOverview(meal);
+  initializeFavouriteButton(meal);
   renderIngredients(meal);
   renderInstructions(meal);
   renderVideo(meal);
