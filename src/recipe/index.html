@@ -1,9 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore recipe ingredients and cooking instructions." />
+
+    <meta
+      name="description"
+      content="Discover recipe ingredients, measurements, cooking instructions and meal planning options."
+    />
+
     <meta name="theme-color" content="#245b42" />
 
     <title>Recipe Details | Healthy Meal Planner</title>
@@ -13,31 +19,171 @@
     <link rel="stylesheet" href="/css/responsive.css" />
 
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/recipe.js"></script>
   </head>
 
   <body>
     <div id="site-header"></div>
 
     <main id="main-content">
-      <section class="section">
+      <section class="section recipe-details-section">
         <div class="container">
-          <div class="section-heading">
-            <h1>Recipe Details</h1>
-            <p>Explore recipe ingredients and cooking instructions.</p>
-          </div>
-
-          <div class="development-card">
-            <span class="development-icon" aria-hidden="true">🚧</span>
-            <h2>Coming Soon</h2>
-            <p>
-              This feature is currently under development.
-              Check back for upcoming updates.
-            </p>
-
-            <a href="/" class="btn btn-primary">
-              Back to Home
+          <!-- Back Navigation -->
+          <div class="recipe-back-navigation">
+            <a href="/#discover-recipes" class="back-link">
+              &larr; Back to Recipes
             </a>
           </div>
+
+          <!-- Loading and Error Status -->
+          <div
+            id="recipe-detail-status"
+            class="recipe-status"
+            role="status"
+            aria-live="polite"
+          >
+            Loading recipe details...
+          </div>
+
+          <!-- Dynamic Recipe Details -->
+          <article
+            id="recipe-details"
+            class="recipe-details"
+            aria-labelledby="recipe-name"
+            hidden
+          >
+            <!-- Recipe Overview -->
+            <div class="recipe-overview">
+              <!-- Recipe Image -->
+              <div class="recipe-detail-image">
+                <img id="recipe-image" alt="" decoding="async" />
+              </div>
+
+              <!-- Recipe Information -->
+              <div class="recipe-information">
+                <div class="recipe-meta">
+                  <span
+                    id="recipe-category"
+                    class="recipe-card-category"
+                  ></span>
+
+                  <span id="recipe-cuisine" class="recipe-cuisine"></span>
+                </div>
+
+                <h1 id="recipe-name"></h1>
+
+                <p class="recipe-description">
+                  Explore the ingredients and cooking instructions for this
+                  delicious recipe.
+                </p>
+
+                <!-- Recipe Actions -->
+                <div class="recipe-actions">
+                  <button
+                    type="button"
+                    id="save-favourite-btn"
+                    class="btn btn-primary"
+                    disabled
+                  >
+                    ♡ Save to Favourites
+                  </button>
+
+                  <button
+                    type="button"
+                    id="add-to-planner-btn"
+                    class="btn btn-outline"
+                    disabled
+                  >
+                    Add to Meal Planner
+                  </button>
+                </div>
+
+                <p class="recipe-data-source">
+                  Recipe information provided by TheMealDB.
+                </p>
+              </div>
+            </div>
+
+            <!-- Ingredients and Instructions -->
+            <div class="recipe-content-grid">
+              <!-- Ingredients -->
+              <section
+                class="recipe-detail-panel"
+                aria-labelledby="ingredients-heading"
+              >
+                <div class="recipe-panel-heading">
+                  <h2 id="ingredients-heading">Ingredients</h2>
+
+                  <span id="ingredient-count"></span>
+                </div>
+
+                <ul id="recipe-ingredients" class="recipe-ingredients"></ul>
+
+                <button
+                  type="button"
+                  id="add-to-shopping-btn"
+                  class="btn btn-primary"
+                  disabled
+                >
+                  Add to Shopping List
+                </button>
+              </section>
+
+              <!-- Cooking Instructions -->
+              <section
+                class="recipe-detail-panel"
+                aria-labelledby="instructions-heading"
+              >
+                <div class="recipe-panel-heading">
+                  <h2 id="instructions-heading">Cooking Instructions</h2>
+                </div>
+
+                <div id="recipe-instructions" class="recipe-instructions"></div>
+              </section>
+            </div>
+
+            <!-- Cooking Video -->
+            <section
+              id="recipe-video-section"
+              class="recipe-detail-panel recipe-video-section"
+              aria-labelledby="video-heading"
+              hidden
+            >
+              <h2 id="video-heading">Cooking Tutorial</h2>
+
+              <p>
+                Watch a video demonstration to learn how to prepare this recipe.
+              </p>
+
+              <a
+                id="recipe-video-link"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Watch on YouTube
+              </a>
+            </section>
+
+            <!-- Original Recipe Source -->
+            <section
+              id="recipe-source-section"
+              class="recipe-source-section"
+              hidden
+            >
+              <p>
+                For additional information, visit the original recipe source.
+              </p>
+
+              <a
+                id="recipe-source-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Original Recipe
+              </a>
+            </section>
+          </article>
         </div>
       </section>
     </main>
