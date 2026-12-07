@@ -1,9 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Organize your breakfast, lunch and dinner throughout the week." />
+    <meta
+      name="description"
+      content="Plan your weekly breakfast, lunch and dinner with your favourite healthy recipes."
+    />
     <meta name="theme-color" content="#245b42" />
 
     <title>Weekly Meal Planner | Healthy Meal Planner</title>
@@ -13,33 +16,192 @@
     <link rel="stylesheet" href="/css/responsive.css" />
 
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/planner.js"></script>
   </head>
 
   <body>
     <div id="site-header"></div>
 
     <main id="main-content">
-      <section class="section">
+      <section class="section planner-section">
         <div class="container">
-          <div class="section-heading">
+          <!-- Page heading -->
+          <div class="section-heading planner-heading">
+            <span class="planner-eyebrow"> Your Personal Meal Schedule </span>
+
             <h1>Weekly Meal Planner</h1>
-            <p>Organize your breakfast, lunch and dinner throughout the week.</p>
+
+            <p>
+              Organize your breakfast, lunch and dinner, discover healthy
+              recipes and build better eating habits throughout the week.
+            </p>
           </div>
 
-          <div class="development-card">
-            <span class="development-icon" aria-hidden="true">🚧</span>
-            <h2>Coming Soon</h2>
-            <p>
-              This feature is currently under development.
-              Check back for upcoming updates.
-            </p>
+          <!-- Weekly summary -->
+          <section
+            class="planner-summary"
+            aria-label="Weekly meal planning summary"
+          >
+            <div class="planner-stat-card">
+              <span class="planner-stat-label"> Total Meal Slots </span>
+              <strong id="total-meal-slots">21</strong>
+              <p>Three meals each day</p>
+            </div>
 
-            <a href="/" class="btn btn-primary">
-              Back to Home
+            <div class="planner-stat-card">
+              <span class="planner-stat-label"> Planned Meals </span>
+              <strong id="planned-meal-count">0</strong>
+              <p>Meals added this week</p>
+            </div>
+
+            <div class="planner-stat-card">
+              <span class="planner-stat-label"> Remaining Meals </span>
+              <strong id="remaining-meal-count">21</strong>
+              <p>Available meal slots</p>
+            </div>
+          </section>
+
+          <!-- Weekly progress -->
+          <div class="planner-progress">
+            <div class="planner-progress-heading">
+              <h2>Weekly Planning Progress</h2>
+              <span id="planner-progress-label">0%</span>
+            </div>
+
+            <progress
+              id="planner-progress-bar"
+              value="0"
+              max="21"
+              aria-label="Weekly meal planning progress"
+            ></progress>
+          </div>
+
+          <!-- Week navigation -->
+          <section class="planner-toolbar" aria-label="Week navigation">
+            <button
+              type="button"
+              id="previous-week-btn"
+              class="btn btn-outline"
+            >
+              &larr; Previous Week
+            </button>
+
+            <div class="planner-week-information">
+              <h2 id="planner-week-label" aria-live="polite">Current Week</h2>
+
+              <button
+                type="button"
+                id="current-week-btn"
+                class="btn btn-outline"
+              >
+                Today
+              </button>
+            </div>
+
+            <button type="button" id="next-week-btn" class="btn btn-outline">
+              Next Week &rarr;
+            </button>
+          </section>
+
+          <!-- Planner feedback -->
+          <p
+            id="planner-status"
+            class="recipe-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <!-- Dynamic weekly planner -->
+          <section
+            id="weekly-planner"
+            class="weekly-planner"
+            aria-label="Weekly meal schedule"
+          >
+            <p>Loading your weekly meal planner...</p>
+          </section>
+
+          <!-- Additional actions -->
+          <div class="planner-bottom-actions">
+            <a href="/#discover-recipes" class="btn btn-primary">
+              Discover Recipes
             </a>
+
+            <a href="/favourites/" class="btn btn-outline"> View Favourites </a>
+          </div>
+
+          <div class="planner-storage-notice">
+            <p>
+              Your meal plans are automatically saved on this browser and remain
+              available when you return, unless your browser storage is cleared.
+            </p>
           </div>
         </div>
       </section>
+
+      <!-- Recipe selection dialog -->
+      <dialog
+        id="meal-selection-dialog"
+        class="meal-selection-dialog"
+        aria-labelledby="meal-dialog-title"
+      >
+        <div class="meal-dialog-content">
+          <div class="meal-dialog-header">
+            <div>
+              <h2 id="meal-dialog-title">Select a Recipe</h2>
+
+              <p id="meal-dialog-description">
+                Choose a recipe for your meal plan.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="close-meal-dialog"
+              class="meal-dialog-close"
+              aria-label="Close recipe selection"
+            >
+              &times;
+            </button>
+          </div>
+
+          <!-- Search recipes -->
+          <form id="planner-recipe-search-form">
+            <label for="planner-recipe-search"> Search recipes </label>
+
+            <div class="planner-search-controls">
+              <input
+                type="search"
+                id="planner-recipe-search"
+                placeholder="Search chicken, rice, salad..."
+                required
+              />
+
+              <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+          </form>
+
+          <!-- Favourite recipes shortcut -->
+          <button
+            type="button"
+            id="planner-show-favourites"
+            class="btn btn-outline"
+          >
+            &#9829; My Favourite Recipes
+          </button>
+
+          <!-- Recipe search feedback -->
+          <p
+            id="planner-recipe-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <!-- Dynamic recipe selection results -->
+          <div id="planner-recipe-results" class="planner-recipe-results"></div>
+        </div>
+      </dialog>
     </main>
 
     <div id="site-footer"></div>

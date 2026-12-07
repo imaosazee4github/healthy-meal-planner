@@ -178,6 +178,19 @@ function renderSource(meal) {
 }
 
 /**
+ * Format a date using the user's local calendar.
+ */
+function formatLocalDate(date = new Date()) {
+  const year = date.getFullYear();
+
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
+/**
  * Initialize the favourite recipe button.
  */
 function initializeFavouriteButton(meal) {
@@ -220,11 +233,175 @@ function initializeFavouriteButton(meal) {
 }
 
 /**
+ * Initialize the Add to Meal Planner functionality.
+ */
+function initializeMealPlannerButton(meal) {
+  const button = document.querySelector('#add-to-planner-btn');
+
+  const dialog = document.querySelector('#add-to-planner-dialog');
+
+  const form = document.querySelector('#add-to-planner-form');
+
+  const dateInput = document.querySelector('#planner-meal-date');
+
+  const periodInput = document.querySelector('#planner-meal-period');
+
+  const warning = document.querySelector('#planner-existing-meal-warning');
+
+  const status = document.querySelector('#add-planner-status');
+
+  const confirmButton = document.querySelector('#confirm-add-planner-btn');
+
+  const closeButton = document.querySelector('#close-add-planner-dialog');
+
+  const cancelButton = document.querySelector('#cancel-add-planner-btn');
+
+  const recipeName = document.querySelector('#planner-selected-recipe-name');
+
+  const recipeImage = document.querySelector('#planner-selected-recipe-image');
+
+  if (!button || !dialog || !form) {
+    return;
+  }
+
+  /**
+   * Display feedback inside the dialog.
+   */
+  function showFeedback(message) {
+    status.textContent = message;
+    status.hidden = !message;
+  }
+
+  /**
+   * Check whether the selected meal slot is occupied.
+   */
+  function checkExistingMeal() {
+    const date = dateInput.value;
+    const period = periodInput.value;
+
+    warning.hidden = true;
+    warning.textContent = '';
+
+    confirmButton.textContent = 'Add to Meal Planner';
+
+    confirmButton.disabled = !storageService.isValidMealSlot(date, period);
+
+    if (confirmButton.disabled) {
+      return;
+    }
+
+    const existingMeal = storageService.getPlannedMeal(date, period);
+
+    if (existingMeal) {
+      warning.textContent =
+        `${existingMeal.strMeal} is already planned for this meal period. ` +
+        'Continuing will replace the existing recipe.';
+
+      warning.hidden = false;
+
+      confirmButton.textContent = 'Replace Existing Meal';
+    }
+  }
+
+  /**
+   * Open the meal planning dialog.
+   */
+  button.disabled = false;
+
+  button.onclick = () => {
+    form.reset();
+
+    dateInput.value = formatLocalDate();
+
+    recipeName.textContent = meal.strMeal;
+
+    const imageUrl = getSafeUrl(meal.strMealThumb);
+
+    recipeImage.hidden = !imageUrl;
+
+    if (imageUrl) {
+      recipeImage.src = imageUrl;
+      recipeImage.alt = meal.strMeal;
+    }
+
+    showFeedback('');
+    checkExistingMeal();
+
+    dialog.showModal();
+  };
+
+  /**
+   * Close the dialog.
+   */
+  closeButton.onclick = () => dialog.close();
+
+  cancelButton.onclick = () => dialog.close();
+
+  dialog.onclose = () => {
+    button.focus();
+  };
+
+  /**
+   * Check availability when the selection changes.
+   */
+  dateInput.onchange = () => {
+    showFeedback('');
+    checkExistingMeal();
+  };
+
+  periodInput.onchange = () => {
+    showFeedback('');
+    checkExistingMeal();
+  };
+
+  /**
+   * Save the selected recipe to the meal planner.
+   */
+  form.onsubmit = (event) => {
+    event.preventDefault();
+
+    const date = dateInput.value;
+    const period = periodInput.value;
+
+    if (!storageService.isValidMealSlot(date, period)) {
+      showFeedback('Please select a valid date and meal period.');
+
+      return;
+    }
+
+    const existingMeal = storageService.getPlannedMeal(date, period);
+
+    if (existingMeal) {
+      const confirmed = window.confirm(
+        `Replace ${existingMeal.strMeal} with ${meal.strMeal}?`
+      );
+
+      if (!confirmed) {
+        return;
+      }
+    }
+
+    const success = storageService.addPlannedMeal(date, period, meal);
+
+    if (!success) {
+      showFeedback('Unable to save your meal plan. Please try again.');
+
+      return;
+    }
+
+    dialog.close();
+
+    window.alert(`${meal.strMeal} has been added to your meal planner.`);
+  };
+}
+
+/**
  * Render the complete recipe.
  */
 function renderRecipe(meal) {
   renderRecipeOverview(meal);
   initializeFavouriteButton(meal);
+  initializeMealPlannerButton(meal);
   renderIngredients(meal);
   renderInstructions(meal);
   renderVideo(meal);
