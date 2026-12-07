@@ -186,6 +186,103 @@
           </article>
         </div>
       </section>
+
+      <!-- Add to Meal Planner Dialog -->
+      <dialog
+        id="add-to-planner-dialog"
+        class="meal-selection-dialog"
+        aria-labelledby="add-planner-dialog-title"
+      >
+        <div class="meal-dialog-content">
+          <div class="meal-dialog-header">
+            <div>
+              <h2 id="add-planner-dialog-title">Add to Meal Planner</h2>
+
+              <p>Choose when you would like to enjoy this recipe.</p>
+            </div>
+
+            <button
+              type="button"
+              id="close-add-planner-dialog"
+              class="meal-dialog-close"
+              aria-label="Close meal planning dialog"
+            >
+              &times;
+            </button>
+          </div>
+
+          <!-- Selected Recipe -->
+          <div class="planner-selected-recipe">
+            <img id="planner-selected-recipe-image" alt="" hidden />
+
+            <div>
+              <span>Selected Recipe</span>
+              <h3 id="planner-selected-recipe-name"></h3>
+            </div>
+          </div>
+
+          <!-- Meal Planning Form -->
+          <form id="add-to-planner-form" class="add-to-planner-form">
+            <div class="planner-form-group">
+              <label for="planner-meal-date"> Select Date </label>
+
+              <input
+                type="date"
+                id="planner-meal-date"
+                name="mealDate"
+                required
+              />
+            </div>
+
+            <div class="planner-form-group">
+              <label for="planner-meal-period"> Meal Period </label>
+
+              <select id="planner-meal-period" name="mealPeriod" required>
+                <option value="">Select a meal period</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+              </select>
+            </div>
+
+            <!-- Existing Meal Warning -->
+            <p
+              id="planner-existing-meal-warning"
+              class="planner-existing-meal-warning"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+
+            <!-- Form Feedback -->
+            <p
+              id="add-planner-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+
+            <!-- Dialog Actions -->
+            <div class="planner-dialog-actions">
+              <button
+                type="button"
+                id="cancel-add-planner-btn"
+                class="btn btn-outline"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                id="confirm-add-planner-btn"
+                class="btn btn-primary"
+              >
+                Add to Meal Planner
+              </button>
+            </div>
+          </form>
+        </div>
+      </dialog>
     </main>
 
     <div id="site-footer"></div>
