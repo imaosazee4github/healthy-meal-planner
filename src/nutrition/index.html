@@ -1,11 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore nutritional information and monitor your daily intake." />
+    <meta
+      name="description"
+      content="Track your daily nutrition and discover USDA food information."
+    />
     <meta name="theme-color" content="#245b42" />
-
     <title>Nutrition Tracker | Healthy Meal Planner</title>
 
     <link rel="stylesheet" href="/css/style.css" />
@@ -13,33 +15,255 @@
     <link rel="stylesheet" href="/css/responsive.css" />
 
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/nutrition.js"></script>
   </head>
 
   <body>
     <div id="site-header"></div>
 
     <main id="main-content">
-      <section class="section">
+      <section class="section nutrition-section">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading nutrition-heading">
+            <span class="planner-eyebrow">Your Daily Nutrition Companion</span>
             <h1>Nutrition Tracker</h1>
-            <p>Explore nutritional information and monitor your daily intake.</p>
+            <p>
+              Discover nutritional information, record your meals and monitor
+              your daily food intake.
+            </p>
           </div>
 
-          <div class="development-card">
-            <span class="development-icon" aria-hidden="true">🚧</span>
-            <h2>Coming Soon</h2>
-            <p>
-              This feature is currently under development.
-              Check back for upcoming updates.
+          <div class="nutrition-date-panel">
+            <button
+              type="button"
+              id="nutrition-previous-day"
+              class="btn btn-outline"
+            >
+              &larr; Previous Day
+            </button>
+
+            <div class="nutrition-date-control">
+              <label for="nutrition-date">Selected Date</label>
+              <input type="date" id="nutrition-date" required />
+              <button
+                type="button"
+                id="nutrition-today"
+                class="btn btn-outline"
+              >
+                Today
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="nutrition-next-day"
+              class="btn btn-outline"
+            >
+              Next Day &rarr;
+            </button>
+          </div>
+
+          <section
+            class="nutrition-summary"
+            aria-label="Daily nutrition summary"
+            aria-live="polite"
+          >
+            <article class="nutrition-stat-card">
+              <span aria-hidden="true">🔥</span>
+              <h2>Calories</h2>
+              <strong id="nutrition-calories">0</strong>
+              <p>kcal</p>
+            </article>
+
+            <article class="nutrition-stat-card">
+              <span aria-hidden="true">🥩</span>
+              <h2>Protein</h2>
+              <strong id="nutrition-protein">0</strong>
+              <p>grams</p>
+            </article>
+
+            <article class="nutrition-stat-card">
+              <span aria-hidden="true">🌾</span>
+              <h2>Carbohydrates</h2>
+              <strong id="nutrition-carbohydrates">0</strong>
+              <p>grams</p>
+            </article>
+
+            <article class="nutrition-stat-card">
+              <span aria-hidden="true">🥑</span>
+              <h2>Fat</h2>
+              <strong id="nutrition-fat">0</strong>
+              <p>grams</p>
+            </article>
+
+            <article class="nutrition-stat-card">
+              <span aria-hidden="true">🥦</span>
+              <h2>Fiber</h2>
+              <strong id="nutrition-fiber">0</strong>
+              <p>grams</p>
+            </article>
+
+            <article class="nutrition-stat-card">
+              <span aria-hidden="true">🍎</span>
+              <h2>Sugar</h2>
+              <strong id="nutrition-sugar">0</strong>
+              <p>grams</p>
+            </article>
+          </section>
+
+          <p
+            id="nutrition-summary-warning"
+            class="nutrition-warning"
+            role="status"
+            hidden
+          ></p>
+
+          <section class="nutrition-panel">
+            <h2>Search Food Database</h2>
+            <p class="nutrition-description">
+              Explore nutritional information from USDA FoodData Central.
             </p>
 
-            <a href="/" class="btn btn-primary">
-              Back to Home
-            </a>
+            <form id="nutrition-search-form">
+              <label for="nutrition-search-input">Search for a food</label>
+
+              <div class="nutrition-search-controls">
+                <input
+                  type="search"
+                  id="nutrition-search-input"
+                  placeholder="Search banana, rice, chicken..."
+                  maxlength="100"
+                  required
+                />
+
+                <button
+                  type="submit"
+                  id="nutrition-search-btn"
+                  class="btn btn-primary"
+                >
+                  Search Foods
+                </button>
+              </div>
+            </form>
+
+            <p
+              id="nutrition-search-status"
+              class="recipe-shopping-status"
+              role="status"
+              hidden
+            ></p>
+
+            <div id="nutrition-search-results" class="nutrition-results"></div>
+          </section>
+
+          <section class="nutrition-panel">
+            <div class="nutrition-log-heading">
+              <div>
+                <h2>Daily Food Log</h2>
+                <p id="nutrition-log-count">0 foods recorded</p>
+              </div>
+
+              <button
+                type="button"
+                id="clear-nutrition-log"
+                class="btn btn-outline"
+                disabled
+              >
+                Clear Daily Log
+              </button>
+            </div>
+
+            <p
+              id="nutrition-log-status"
+              class="recipe-shopping-status"
+              role="status"
+              hidden
+            ></p>
+
+            <div id="nutrition-food-log"></div>
+
+            <div id="nutrition-empty-state" class="nutrition-empty-state">
+              <span aria-hidden="true">🥗</span>
+              <h3>No foods recorded</h3>
+              <p>Search for a food and add it to your daily log.</p>
+            </div>
+          </section>
+
+          <div class="nutrition-disclaimer">
+            <strong>About your nutrition data</strong>
+            <p>
+              Nutritional values are estimates based on USDA FoodData Central
+              data and your selected food quantities. Actual values may vary
+              depending on preparation and ingredients. Your food records are
+              saved locally in this browser.
+            </p>
           </div>
         </div>
       </section>
+
+      <dialog
+        id="nutrition-food-dialog"
+        class="meal-selection-dialog nutrition-food-dialog"
+        aria-labelledby="nutrition-dialog-title"
+      >
+        <div class="meal-dialog-content">
+          <div class="meal-dialog-header">
+            <div>
+              <h2 id="nutrition-dialog-title">Log Food</h2>
+              <p id="nutrition-selected-food"></p>
+            </div>
+
+            <button
+              type="button"
+              id="close-nutrition-dialog"
+              class="meal-dialog-close"
+              aria-label="Close food logging dialog"
+            >
+              &times;
+            </button>
+          </div>
+
+          <form id="nutrition-entry-form">
+            <label for="nutrition-grams">Quantity in grams</label>
+
+            <input
+              type="number"
+              id="nutrition-grams"
+              min="0.1"
+              max="10000"
+              step="0.1"
+              value="100"
+              required
+            />
+
+            <label for="nutrition-meal-type">Meal Period</label>
+
+            <select id="nutrition-meal-type" required>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snack">Snack</option>
+            </select>
+
+            <div
+              id="nutrition-quantity-preview"
+              class="nutrition-quantity-preview"
+              aria-live="polite"
+            ></div>
+
+            <p
+              id="nutrition-dialog-status"
+              class="recipe-shopping-status"
+              role="status"
+              hidden
+            ></p>
+
+            <button type="submit" class="btn btn-primary">
+              Add to Daily Food Log
+            </button>
+          </form>
+        </div>
+      </dialog>
     </main>
 
     <div id="site-footer"></div>
