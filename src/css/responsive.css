@@ -553,3 +553,313 @@
     width: 100%;
   }
 }
+
+/* =========================================
+   SHOPPING LIST RESPONSIVE DESIGN
+========================================= */
+
+/* Tablets and smaller desktops */
+
+@media (max-width: 1024px) {
+  .shopping-summary {
+    gap: 16px;
+  }
+
+  .shopping-stat-card {
+    padding: 20px;
+  }
+
+  .shopping-stat-card strong {
+    font-size: 2rem;
+  }
+
+  .shopping-item-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #add-shopping-item-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* Tablets and large mobile devices */
+
+@media (max-width: 768px) {
+  .shopping-heading {
+    margin-bottom: 24px;
+  }
+
+  .shopping-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .shopping-stat-card {
+    padding: 20px;
+  }
+
+  .shopping-progress,
+  .shopping-form-panel,
+  .shopping-list-panel,
+  .shopping-quick-actions {
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .shopping-item-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .shopping-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .shopping-list-actions {
+    width: 100%;
+  }
+
+  .shopping-list-actions .btn {
+    flex: 1;
+  }
+
+  .shopping-item {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .shopping-item-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .shopping-navigation {
+    flex-direction: column;
+  }
+
+  .shopping-navigation .btn {
+    width: 100%;
+  }
+}
+
+/* Small mobile devices */
+
+@media (max-width: 480px) {
+  .shopping-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .shopping-heading h1 {
+    font-size: 1.8rem;
+  }
+
+  .shopping-heading p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .shopping-stat-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .shopping-stat-card h2 {
+    font-size: 0.95rem;
+  }
+
+  .shopping-stat-card p {
+    font-size: 0.8rem;
+  }
+
+  .shopping-stat-card strong {
+    font-size: 1.9rem;
+  }
+
+  .shopping-progress,
+  .shopping-form-panel,
+  .shopping-list-panel,
+  .shopping-quick-actions {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .shopping-progress-header h2 {
+    font-size: 1rem;
+  }
+
+  .shopping-form-panel h2,
+  .shopping-list-panel h2,
+  .shopping-quick-actions h2 {
+    font-size: 1.2rem;
+  }
+
+  .shopping-form-group input {
+    font-size: 16px;
+  }
+
+  .shopping-list-actions {
+    flex-direction: column;
+  }
+
+  .shopping-list-actions .btn {
+    width: 100%;
+  }
+
+  .shopping-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .shopping-filter-btn {
+    padding: 10px 4px;
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .shopping-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .shopping-item-name {
+    font-size: 1rem;
+  }
+
+  .shopping-item-measure {
+    font-size: 0.85rem;
+  }
+
+  .shopping-item-checkbox {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+  }
+
+  .shopping-item-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .shopping-action-btn {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
+  .shopping-empty-state {
+    padding: 32px 10px;
+  }
+
+  .shopping-empty-state .btn {
+    width: 100%;
+  }
+
+  .shopping-storage-notice {
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+
+  #edit-shopping-dialog {
+    width: 94%;
+    max-height: 92dvh;
+  }
+
+  .shopping-edit-form {
+    gap: 16px;
+  }
+
+  .shopping-edit-dialog .planner-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .shopping-edit-dialog .planner-dialog-actions .btn {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   WEEKLY SHOPPING GENERATOR RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .planner-shopping-panel {
+    padding: 20px;
+    margin-top: 24px;
+  }
+
+  .planner-shopping-heading {
+    gap: 14px;
+  }
+
+  .planner-shopping-heading h2 {
+    font-size: 1.4rem;
+  }
+
+  .planner-shopping-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.6rem;
+  }
+
+  .planner-shopping-actions {
+    flex-direction: column;
+  }
+
+  .planner-shopping-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .planner-shopping-panel {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .planner-shopping-heading {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .planner-shopping-heading h2 {
+    font-size: 1.25rem;
+  }
+
+  .planner-shopping-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.8px;
+  }
+
+  .planner-shopping-heading p {
+    font-size: 0.9rem;
+  }
+
+  .planner-shopping-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .planner-shopping-summary > div {
+    padding: 16px;
+  }
+
+  .planner-shopping-summary strong {
+    font-size: 1.1rem;
+  }
+
+  .planner-shopping-actions .btn {
+    padding: 12px;
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+
+  .planner-shopping-notice {
+    padding: 12px;
+    font-size: 0.8rem;
+  }
+}

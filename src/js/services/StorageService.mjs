@@ -217,6 +217,142 @@ export default class StorageService {
 
     return this.set(STORAGE_KEYS.MEAL_PLAN, mealPlan);
   }
+
+  /**
+   * Retrieve all shopping list items.
+   */
+  getShoppingList() {
+    const items = this.get(STORAGE_KEYS.SHOPPING_LIST, []);
+
+    return Array.isArray(items) ? items : [];
+  }
+
+  /**
+   * Add a single item to the shopping list.
+   */
+  addShoppingItem(item) {
+    return this.addShoppingItems([item]);
+  }
+
+  /**
+   * Add multiple shopping items in one storage operation.
+   */
+  addShoppingItems(items) {
+    if (!Array.isArray(items) || items.length === 0) {
+      return false;
+    }
+
+    const shoppingList = this.getShoppingList();
+
+    for (const item of items) {
+      const name = String(item?.name || '').trim();
+      const measure = String(item?.measure || '').trim();
+
+      if (!name || name.length > 100 || measure.length > 100) {
+        return false;
+      }
+
+      shoppingList.push({
+        id: crypto.randomUUID(),
+        name,
+        measure: measure || 'As needed',
+        purchased: false,
+        source: String(item.source || 'Manual'),
+        recipeId: item.recipeId ? String(item.recipeId) : null,
+        addedAt: new Date().toISOString(),
+      });
+    }
+
+    return this.set(STORAGE_KEYS.SHOPPING_LIST, shoppingList);
+  }
+
+  /**
+   * Update a shopping item's name or measurement.
+   */
+  updateShoppingItem(itemId, updates) {
+    const shoppingList = this.getShoppingList();
+
+    const item = shoppingList.find((entry) => entry.id === itemId);
+
+    if (!item || !updates) {
+      return false;
+    }
+
+    const name = String(updates.name ?? item.name).trim();
+    const measure = String(updates.measure ?? item.measure).trim();
+
+    if (!name || name.length > 100 || measure.length > 100) {
+      return false;
+    }
+
+    item.name = name;
+    item.measure = measure || 'As needed';
+
+    return this.set(STORAGE_KEYS.SHOPPING_LIST, shoppingList);
+  }
+
+  /**
+   * Mark an item as purchased or not purchased.
+   */
+  toggleShoppingItem(itemId) {
+    const shoppingList = this.getShoppingList();
+
+    const item = shoppingList.find((entry) => entry.id === itemId);
+
+    if (!item) {
+      return false;
+    }
+
+    item.purchased = !item.purchased;
+
+    return this.set(STORAGE_KEYS.SHOPPING_LIST, shoppingList);
+  }
+
+  /**
+   * Remove an individual shopping item.
+   */
+  removeShoppingItem(itemId) {
+    const shoppingList = this.getShoppingList().filter(
+      (item) => item.id !== itemId
+    );
+
+    return this.set(STORAGE_KEYS.SHOPPING_LIST, shoppingList);
+  }
+
+  /**
+   * Remove all purchased shopping items.
+   */
+  clearPurchasedItems() {
+    const shoppingList = this.getShoppingList().filter(
+      (item) => !item.purchased
+    );
+
+    return this.set(STORAGE_KEYS.SHOPPING_LIST, shoppingList);
+  }
+
+  /**
+   * Clear the entire shopping list.
+   */
+  clearShoppingList() {
+    return this.set(STORAGE_KEYS.SHOPPING_LIST, []);
+  }
+
+  /**
+   * Calculate shopping list progress.
+   */
+  getShoppingSummary() {
+    const items = this.getShoppingList();
+
+    const total = items.length;
+    const purchased = items.filter((item) => item.purchased).length;
+
+    return {
+      total,
+      purchased,
+      remaining: total - purchased,
+      progress: total > 0 ? Math.round((purchased / total) * 100) : 0,
+    };
+  }
 }
 
 export { STORAGE_KEYS };
