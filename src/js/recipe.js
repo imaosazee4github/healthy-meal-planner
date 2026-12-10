@@ -396,13 +396,102 @@ function initializeMealPlannerButton(meal) {
 }
 
 /**
+ * Initialize the Add to Shopping List functionality.
+ */
+function initializeShoppingListButton(meal) {
+  const button = document.querySelector('#add-to-shopping-btn');
+
+  const status = document.querySelector('#recipe-shopping-status');
+
+  const shoppingLink = document.querySelector('#view-shopping-list-link');
+
+  if (!button || !status || !shoppingLink) {
+    return;
+  }
+
+  const ingredients = mealService.getIngredients(meal);
+
+  /**
+   * Display shopping list feedback.
+   */
+  function showFeedback(message, isError = false) {
+    status.textContent = message;
+    status.hidden = !message;
+    status.classList.toggle('is-error', isError);
+  }
+
+  button.disabled = ingredients.length === 0;
+
+  shoppingLink.hidden = true;
+
+  if (!ingredients.length) {
+    showFeedback(
+      'No ingredients are available to add to your shopping list.',
+      true
+    );
+
+    return;
+  }
+
+  button.onclick = () => {
+    showFeedback('');
+
+    shoppingLink.hidden = true;
+
+    const existingItems = storageService
+      .getShoppingList()
+      .filter((item) => String(item.recipeId) === String(meal.idMeal));
+
+    if (existingItems.length > 0) {
+      const confirmed = window.confirm(
+        `Ingredients from ${meal.strMeal} already exist in your shopping list. Add another set of ingredients?`
+      );
+
+      if (!confirmed) {
+        return;
+      }
+    }
+
+    const shoppingItems = ingredients.map((ingredient) => ({
+      name: ingredient.name,
+      measure: ingredient.measure || 'As needed',
+      source: meal.strMeal,
+      recipeId: meal.idMeal,
+    }));
+
+    const success = storageService.addShoppingItems(shoppingItems);
+
+    if (!success) {
+      showFeedback('Unable to add ingredients. Please try again.', true);
+
+      return;
+    }
+
+    showFeedback(
+      `${shoppingItems.length} ingredients from ${meal.strMeal} have been added to your shopping list.`
+    );
+
+    shoppingLink.hidden = false;
+  };
+}
+
+/**
+ * Render the complete recipe.
+ */
+
+/**
  * Render the complete recipe.
  */
 function renderRecipe(meal) {
   renderRecipeOverview(meal);
+
   initializeFavouriteButton(meal);
   initializeMealPlannerButton(meal);
+
   renderIngredients(meal);
+
+  initializeShoppingListButton(meal);
+
   renderInstructions(meal);
   renderVideo(meal);
   renderSource(meal);

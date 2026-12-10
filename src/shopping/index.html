@@ -1,9 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Organize your ingredients and simplify grocery shopping." />
+    <meta
+      name="description"
+      content="Create and manage your grocery shopping list with Healthy Meal Planner."
+    />
     <meta name="theme-color" content="#245b42" />
 
     <title>Shopping List | Healthy Meal Planner</title>
@@ -13,31 +16,331 @@
     <link rel="stylesheet" href="/css/responsive.css" />
 
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/shopping.js"></script>
   </head>
 
   <body>
     <div id="site-header"></div>
 
     <main id="main-content">
-      <section class="section">
+      <section class="section shopping-section">
         <div class="container">
-          <div class="section-heading">
-            <h1>Shopping List</h1>
-            <p>Organize your ingredients and simplify grocery shopping.</p>
+          <!-- Page heading -->
+          <div class="section-heading shopping-heading">
+            <span class="shopping-eyebrow">
+              Your Grocery Planning Companion
+            </span>
+
+            <h1>My Shopping List</h1>
+
+            <p>
+              Organize your ingredients, track your groceries, and simplify your
+              shopping experience.
+            </p>
           </div>
 
-          <div class="development-card">
-            <span class="development-icon" aria-hidden="true">🚧</span>
-            <h2>Coming Soon</h2>
+          <!-- Shopping summary -->
+          <section class="shopping-summary" aria-label="Shopping list summary">
+            <article class="shopping-stat-card">
+              <div>
+                <h2>Total Items</h2>
+                <p>All shopping items</p>
+              </div>
+              <strong id="shopping-total-count">0</strong>
+            </article>
+
+            <article class="shopping-stat-card">
+              <div>
+                <h2>Purchased</h2>
+                <p>Completed items</p>
+              </div>
+              <strong id="shopping-purchased-count">0</strong>
+            </article>
+
+            <article class="shopping-stat-card">
+              <div>
+                <h2>Remaining</h2>
+                <p>Items still needed</p>
+              </div>
+              <strong id="shopping-remaining-count">0</strong>
+            </article>
+          </section>
+
+          <!-- Shopping progress -->
+          <section
+            class="shopping-progress"
+            aria-labelledby="shopping-progress-title"
+          >
+            <div class="shopping-progress-header">
+              <h2 id="shopping-progress-title">Shopping Progress</h2>
+
+              <strong id="shopping-progress-percentage"> 0% </strong>
+            </div>
+
+            <progress
+              id="shopping-progress-bar"
+              value="0"
+              max="100"
+              aria-label="Shopping completion progress"
+            ></progress>
+
+            <p id="shopping-progress-label" aria-live="polite">
+              0 of 0 items purchased
+            </p>
+          </section>
+
+          <!-- Manual item entry -->
+          <section
+            class="shopping-form-panel"
+            aria-labelledby="shopping-form-title"
+          >
+            <h2 id="shopping-form-title">Add Shopping Item</h2>
+
+            <p>Add groceries or ingredients manually to your list.</p>
+
+            <form id="shopping-item-form" class="shopping-item-form">
+              <div class="shopping-form-group">
+                <label for="shopping-item-name"> Item Name </label>
+
+                <input
+                  type="text"
+                  id="shopping-item-name"
+                  name="itemName"
+                  placeholder="e.g. Fresh tomatoes"
+                  maxlength="100"
+                  required
+                />
+              </div>
+
+              <div class="shopping-form-group">
+                <label for="shopping-item-measure">
+                  Quantity / Measurement
+                </label>
+
+                <input
+                  type="text"
+                  id="shopping-item-measure"
+                  name="itemMeasure"
+                  placeholder="e.g. 500 g or 2 cups"
+                  maxlength="100"
+                />
+              </div>
+
+              <button
+                type="submit"
+                id="add-shopping-item-btn"
+                class="btn btn-primary"
+              >
+                + Add Item
+              </button>
+            </form>
+          </section>
+
+          <!-- Feedback messages -->
+          <p
+            id="shopping-status"
+            class="shopping-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <!-- Shopping list -->
+          <section
+            class="shopping-list-panel"
+            aria-labelledby="shopping-list-title"
+          >
+            <div class="shopping-list-header">
+              <div>
+                <h2 id="shopping-list-title">Shopping Items</h2>
+
+                <p id="shopping-item-count" aria-live="polite">0 items</p>
+              </div>
+
+              <div class="shopping-list-actions">
+                <button
+                  type="button"
+                  id="clear-purchased-btn"
+                  class="btn btn-outline"
+                  disabled
+                >
+                  Clear Purchased
+                </button>
+
+                <button
+                  type="button"
+                  id="clear-shopping-list-btn"
+                  class="btn shopping-danger-btn"
+                  disabled
+                >
+                  Clear All
+                </button>
+              </div>
+            </div>
+
+            <!-- Item filters -->
+            <div
+              class="shopping-filters"
+              role="group"
+              aria-label="Filter shopping items"
+            >
+              <button
+                type="button"
+                class="shopping-filter-btn is-active"
+                data-shopping-filter="all"
+                aria-pressed="true"
+              >
+                All Items
+              </button>
+
+              <button
+                type="button"
+                class="shopping-filter-btn"
+                data-shopping-filter="remaining"
+                aria-pressed="false"
+              >
+                Remaining
+              </button>
+
+              <button
+                type="button"
+                class="shopping-filter-btn"
+                data-shopping-filter="purchased"
+                aria-pressed="false"
+              >
+                Purchased
+              </button>
+            </div>
+
+            <!-- Dynamically generated items -->
+            <ul
+              id="shopping-items"
+              class="shopping-items"
+              aria-label="Grocery shopping items"
+            ></ul>
+
+            <!-- Empty state -->
+            <div id="shopping-empty-state" class="shopping-empty-state" hidden>
+              <span class="shopping-empty-icon" aria-hidden="true"> 🛒 </span>
+
+              <h3 id="shopping-empty-title">Your shopping list is empty</h3>
+
+              <p id="shopping-empty-message">
+                Add an item manually or discover recipes to start building your
+                grocery list.
+              </p>
+
+              <a href="/#discover-recipes" class="btn btn-primary">
+                Discover Recipes
+              </a>
+            </div>
+          </section>
+
+          <!-- Related features -->
+          <section
+            class="shopping-quick-actions"
+            aria-labelledby="shopping-quick-actions-title"
+          >
+            <h2 id="shopping-quick-actions-title">Plan Your Shopping</h2>
+
             <p>
-              This feature is currently under development.
-              Check back for upcoming updates.
+              Explore recipes and plan your meals before your next grocery
+              shopping trip.
             </p>
 
-            <a href="/" class="btn btn-primary">
-              Back to Home
-            </a>
-          </div>
+            <div class="shopping-navigation">
+              <a href="/#discover-recipes" class="btn btn-primary">
+                Discover Recipes
+              </a>
+
+              <a href="/planner/" class="btn btn-outline">
+                View Meal Planner
+              </a>
+
+              <a href="/favourites/" class="btn btn-outline">
+                View Favourites
+              </a>
+            </div>
+          </section>
+
+          <p class="shopping-storage-notice">
+            Your shopping list is automatically saved in this browser. Clearing
+            browser data may remove your saved items.
+          </p>
+
+          <!-- Edit shopping item dialog -->
+          <dialog
+            id="edit-shopping-dialog"
+            class="meal-selection-dialog shopping-edit-dialog"
+            aria-labelledby="edit-shopping-title"
+          >
+            <div class="meal-dialog-content">
+              <div class="meal-dialog-header">
+                <div>
+                  <h2 id="edit-shopping-title">Edit Shopping Item</h2>
+
+                  <p>Update the item name or quantity.</p>
+                </div>
+
+                <button
+                  type="button"
+                  id="close-edit-shopping-dialog"
+                  class="meal-dialog-close"
+                  aria-label="Close edit shopping item dialog"
+                >
+                  &times;
+                </button>
+              </div>
+
+              <form id="edit-shopping-form" class="shopping-edit-form">
+                <input type="hidden" id="edit-shopping-item-id" />
+
+                <div class="shopping-form-group">
+                  <label for="edit-shopping-item-name"> Item Name </label>
+
+                  <input
+                    type="text"
+                    id="edit-shopping-item-name"
+                    maxlength="100"
+                    required
+                  />
+                </div>
+
+                <div class="shopping-form-group">
+                  <label for="edit-shopping-item-measure">
+                    Quantity / Measurement
+                  </label>
+
+                  <input
+                    type="text"
+                    id="edit-shopping-item-measure"
+                    maxlength="100"
+                  />
+                </div>
+
+                <p
+                  id="edit-shopping-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
+
+                <div class="planner-dialog-actions">
+                  <button
+                    type="button"
+                    id="cancel-edit-shopping-btn"
+                    class="btn btn-outline"
+                  >
+                    Cancel
+                  </button>
+
+                  <button type="submit" class="btn btn-primary">
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </dialog>
         </div>
       </section>
     </main>

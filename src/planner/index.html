@@ -121,6 +121,71 @@
             <p>Loading your weekly meal planner...</p>
           </section>
 
+          <!-- Weekly shopping list generator -->
+          <section
+            class="planner-shopping-panel"
+            aria-labelledby="planner-shopping-title"
+          >
+            <div class="planner-shopping-heading">
+              <span class="planner-shopping-icon" aria-hidden="true"> 🛒 </span>
+
+              <div>
+                <span class="planner-shopping-eyebrow">
+                  Weekly Grocery Planning
+                </span>
+
+                <h2 id="planner-shopping-title">Prepare for Your Week</h2>
+
+                <p>
+                  Generate a grocery shopping list from your planned breakfast,
+                  lunch and dinner for the selected week.
+                </p>
+              </div>
+            </div>
+
+            <div class="planner-shopping-summary">
+              <div>
+                <span>Selected Week</span>
+
+                <strong id="planner-shopping-week"> Current Week </strong>
+              </div>
+
+              <div>
+                <span>Planned Meals</span>
+
+                <strong id="planner-shopping-meal-count"> 0 </strong>
+              </div>
+            </div>
+
+            <div class="planner-shopping-actions">
+              <button
+                type="button"
+                id="generate-shopping-list-btn"
+                class="btn btn-primary"
+                disabled
+              >
+                Generate Weekly Shopping List
+              </button>
+
+              <a href="/shopping/" class="btn btn-outline">
+                View Shopping List &rarr;
+              </a>
+            </div>
+
+            <p
+              id="planner-shopping-status"
+              class="recipe-shopping-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+
+            <p class="planner-shopping-notice">
+              Generated ingredients will be added to your existing shopping
+              list. Your previously saved shopping items will not be removed.
+            </p>
+          </section>
+
           <!-- Additional actions -->
           <div class="planner-bottom-actions">
             <a href="/#discover-recipes" class="btn btn-primary">

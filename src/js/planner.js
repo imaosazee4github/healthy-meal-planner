@@ -17,6 +17,7 @@ let currentWeekStart = getWeekStart(new Date());
 let selectedMealSlot = null;
 
 let recipeRequestId = 0;
+let isGeneratingShoppingList = false;
 
 /**
  * Get Monday of the selected week.
@@ -330,6 +331,7 @@ function renderWeeklyPlanner() {
 
   updateWeekLabel();
   updateWeeklySummary();
+  updateWeeklyShoppingSummary();
 }
 
 /**
@@ -674,13 +676,209 @@ function initializeMealSlotEvents() {
 }
 
 /**
+ * Retrieve all planned meals for the selected week.
+ */
+function getWeeklyPlannedMeals() {
+  const plannedMeals = [];
+
+  getWeekDates().forEach((date) => {
+    const dateKey = formatDateKey(date);
+
+    MEAL_PERIODS.forEach((period) => {
+      const meal = storage.getPlannedMeal(dateKey, period.id);
+
+      if (meal) {
+        plannedMeals.push({
+          date: dateKey,
+          period: period.id,
+          meal,
+        });
+      }
+    });
+  });
+
+  return plannedMeals;
+}
+
+/**
+ * Display weekly shopping list feedback.
+ */
+function showWeeklyShoppingStatus(message, isError = false) {
+  const status = document.querySelector('#planner-shopping-status');
+
+  status.textContent = message;
+  status.hidden = !message;
+  status.classList.toggle('is-error', isError);
+}
+
+/**
+ * Update the weekly shopping list summary.
+ */
+function updateWeeklyShoppingSummary() {
+  const plannedMeals = getWeeklyPlannedMeals();
+
+  const weekLabel = document.querySelector('#planner-week-label').textContent;
+
+  document.querySelector('#planner-shopping-week').textContent = weekLabel;
+
+  document.querySelector('#planner-shopping-meal-count').textContent =
+    plannedMeals.length;
+
+  const button = document.querySelector('#generate-shopping-list-btn');
+
+  button.disabled = isGeneratingShoppingList || plannedMeals.length === 0;
+
+  button.textContent = isGeneratingShoppingList
+    ? 'Generating Shopping List...'
+    : 'Generate Weekly Shopping List';
+
+  button.setAttribute('aria-busy', String(isGeneratingShoppingList));
+}
+
+/**
+ * Generate shopping items from all planned meals.
+ */
+async function generateWeeklyShoppingList() {
+  if (isGeneratingShoppingList) {
+    return;
+  }
+
+  const plannedMeals = getWeeklyPlannedMeals();
+
+  if (!plannedMeals.length) {
+    showWeeklyShoppingStatus(
+      'Add at least one meal to your weekly planner.',
+      true
+    );
+
+    return;
+  }
+
+  const selectedWeek = document.querySelector(
+    '#planner-week-label'
+  ).textContent;
+
+  const confirmed = window.confirm(
+    `Generate a shopping list for ${plannedMeals.length} planned meals for ${selectedWeek}? ` +
+      'Ingredients will be added to your existing shopping list. ' +
+      'Repeated imports may create additional entries.'
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  isGeneratingShoppingList = true;
+
+  updateWeeklyShoppingSummary();
+
+  showWeeklyShoppingStatus(
+    `Retrieving recipe ingredients for ${selectedWeek}...`
+  );
+
+  try {
+    // Retrieve each unique recipe only once.
+    const uniqueRecipes = new Map();
+
+    plannedMeals.forEach(({ meal }) => {
+      uniqueRecipes.set(String(meal.idMeal), meal);
+    });
+
+    const recipeIngredients = new Map();
+
+    let completedRecipes = 0;
+
+    // Retrieve complete recipe information.
+    for (const [recipeId, plannedMeal] of uniqueRecipes) {
+      const recipe = await mealService.getRecipeById(recipeId);
+
+      if (!recipe) {
+        throw new Error(`Recipe unavailable: ${plannedMeal.strMeal}.`);
+      }
+
+      const ingredients = mealService.getIngredients(recipe);
+
+      if (!ingredients.length) {
+        throw new Error(`No ingredients available for ${plannedMeal.strMeal}.`);
+      }
+
+      recipeIngredients.set(recipeId, ingredients);
+
+      completedRecipes += 1;
+
+      showWeeklyShoppingStatus(
+        `Retrieved ${completedRecipes} of ${uniqueRecipes.size} recipes for ${selectedWeek}...`
+      );
+    }
+
+    const shoppingItems = [];
+
+    // Include ingredients for every scheduled meal,
+    // including recipes scheduled more than once.
+    plannedMeals.forEach(({ date, period, meal }) => {
+      const ingredients = recipeIngredients.get(String(meal.idMeal));
+
+      ingredients.forEach((ingredient) => {
+        shoppingItems.push({
+          name: ingredient.name,
+          measure: ingredient.measure || 'As needed',
+          source: `${meal.strMeal} — ${date} (${period})`,
+          recipeId: meal.idMeal,
+        });
+      });
+    });
+
+    if (!shoppingItems.length) {
+      throw new Error('No shopping ingredients could be generated.');
+    }
+
+    // Save all ingredients together.
+    const success = storage.addShoppingItems(shoppingItems);
+
+    if (!success) {
+      throw new Error('Unable to save the generated shopping list.');
+    }
+
+    showWeeklyShoppingStatus(
+      `Successfully added ${shoppingItems.length} ingredients from ` +
+        `${plannedMeals.length} planned meals for ${selectedWeek}. ` +
+        'Open your shopping list to view the ingredients.'
+    );
+  } catch (error) {
+    showWeeklyShoppingStatus(
+      `Unable to generate the weekly shopping list. ${error.message} ` +
+        'No new ingredients were saved. Please try again.',
+      true
+    );
+  } finally {
+    isGeneratingShoppingList = false;
+
+    updateWeeklyShoppingSummary();
+  }
+}
+
+/**
+ * Initialize weekly shopping list generation.
+ */
+function initializeWeeklyShoppingList() {
+  const button = document.querySelector('#generate-shopping-list-btn');
+
+  button.addEventListener('click', generateWeeklyShoppingList);
+}
+
+/**
  * Initialize the weekly meal planner.
  */
 
+/**
+ * Initialize the weekly meal planner.
+ */
 function initializePlanner() {
   initializeWeekNavigation();
   initializeMealDialogEvents();
   initializeMealSlotEvents();
+  initializeWeeklyShoppingList();
+
   renderWeeklyPlanner();
 }
 

@@ -119,14 +119,42 @@
 
                 <ul id="recipe-ingredients" class="recipe-ingredients"></ul>
 
-                <button
+                <div class="recipe-shopping-actions">
+                  <button
+                    type="button"
+                    id="add-to-shopping-btn"
+                    class="btn btn-primary"
+                    disabled
+                  >
+                    Add Ingredients to Shopping List
+                  </button>
+
+                  <p
+                    id="recipe-shopping-status"
+                    class="recipe-shopping-status"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                  ></p>
+
+                  <a
+                    href="/shopping/"
+                    id="view-shopping-list-link"
+                    class="btn btn-outline"
+                    hidden
+                  >
+                    View Shopping List &rarr;
+                  </a>
+                </div>
+
+                <!-- <button
                   type="button"
                   id="add-to-shopping-btn"
                   class="btn btn-primary"
                   disabled
                 >
                   Add to Shopping List
-                </button>
+                </button> -->
               </section>
 
               <!-- Cooking Instructions -->
